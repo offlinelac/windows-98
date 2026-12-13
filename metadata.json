@@ -1,0 +1,6 @@
+{
+  "name": "Windows 98",
+  "description": "Authentic 4:3 Windows 98 desktop operating system experience with File Explorer, Internet Explorer, classic apps, and the complete Win98 icons, wallpapers, and sounds collection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

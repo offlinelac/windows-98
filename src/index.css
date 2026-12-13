@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "MS Sans Serif";
+  src: url("/fonts/ms_sans_serif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MS Sans Serif";
+  src: url("/fonts/ms_sans_serif_bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --win98-desktop: #008080;
+  --win98-surface: #c0c0c0;
+  --win98-surface-light: #dfdfdf;
+  --win98-highlight: #ffffff;
+  --win98-shadow: #808080;
+  --win98-shadow-dark: #000000;
+  --win98-title-active-start: #000080;
+  --win98-title-active-end: #1084d0;
+  --win98-title-inactive-start: #808080;
+  --win98-title-inactive-end: #b5b5b5;
+  --win98-selection: #000080;
+  --win98-text: #000000;
+
+  /* Pixel-authentic Windows 98 cursors */
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v1h1v2h1v2H8v1H6v-2H5v-2H4v1H3v1H2v1H0V0z'/%3E%3Cpath fill='%23fff' d='M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v2h1v2h1v2H7v-2H6v-2H5v-1H4v1H3v1H2v1H1V2z'/%3E%3C/svg%3E") 0 0, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M6 0h2v1h1v6h2v1h3v1h2v1h1v7h-1v3h-1v2H6v-2H5v-2H4v-2H3v-2H2v-2H1v-2h2v1h2v1h1V1h1V0z'/%3E%3Cpath fill='%23fff' d='M6 1h2v8h1V8h2v2h1V9h2v2h1v-1h1v7h-1v3H7v-2H6v-2H5v-2H4v-2H3v-1h1v1h2v1h1V1z'/%3E%3C/svg%3E") 6 0, pointer;
+  --cursor-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='18' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M1 0h3v1h1v1h1V1h1V0h3v1H8v1H7v14h1v1h2v1H7v-1H6v-1H5v1H4v1H1v-1h2v-1h1V2H3V1H1V0z'/%3E%3Cpath fill='%23fff' d='M5 2h1v14H5z' opacity='0.15'/%3E%3C/svg%3E") 5 9, text;
+  --cursor-wait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M1 0h14v3h-1v3h-1v2h-1v1h-1v2h1v1h1v2h1v3h1v3H1v-3h1v-3h1v-2h1v-1h1V9H4V8H3V6H2V3H1V0z'/%3E%3Cpath fill='%23fff' d='M2 1h12v1H2zM3 3h10v2h-1v2h-1v2H5V7H4V5H3V3zM5 12h6v2h1v2h1v2H3v-2h1v-2h1v-2zM2 20h12v1H2z'/%3E%3Cpath fill='%23000080' d='M5 5h6v1H9v2H7V6H5V5zM7 10h2v3h2v2H5v-2h2v-3z'/%3E%3C/svg%3E") 8 11, wait;
+  --cursor-move: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M10 0h1v1h1v1h1v1h1v2h-2v4h4V7h2v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-2v-2h-4v4h2v2h-1v1h-1v1h-1v1h-1v-1H9v-1H8v-1H7v-2h2v-4H5v2H3v-1H2v-1H1v-1H0v-1h1V9h1V8h1V7h2v2h4V5H7V3h1V2h1V1h1V0z'/%3E%3Cpath fill='%23fff' d='M10 2h1v2h-1V2zM9 4h3v1h-1v5h5V9h1v3h-1v-1h-5v5h1v1H9v-1h1v-5H5v1H4V9h1v1h5V5H9V4zM2 10h2v1H2v-1zM17 10h2v1h-2v-1zM10 17h1v2h-1v-2z'/%3E%3C/svg%3E") 10 10, move;
+  --cursor-crosshair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M8 0h3v8h8v3h-8v8H8v-8H0V8h8V0z'/%3E%3Cpath fill='%23fff' d='M9 1h1v7h8v1h-8v9H9v-9H1V8h8V1z'/%3E%3C/svg%3E") 9 9, crosshair;
+  --cursor-ew: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='11' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h2v3h9V0h2v1h1v1h1v1h1v1h1v3h-1v1h-1v1h-1v1h-1v1h-2V8H6v3H4v-1H3V9H2V8H1V7H0V4h1V3h1V2h1V1h1V0z'/%3E%3Cpath fill='%23fff' d='M4 2h1v2h11V2h1v1h1v1h1v3h-1v1h-1v1h-1V7H5v2H4V8H3V7H2V4h1V3h1V2z'/%3E%3C/svg%3E") 10 5, ew-resize;
+  --cursor-ns: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='21' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h3v1h1v1h1v1h1v1h1v2H8v9h3v2h-1v1H9v1H8v1H7v1H4v-1H3v-1H2v-1H1v-1H0v-2h3V6H0V4h1V3h1V2h1V1h1V0z'/%3E%3Cpath fill='%23fff' d='M5 2h1v1h1v1h1v1H7v11h2v1H8v1H7v1H4v-1H3v-1H2v-1h2V5H2V4h1V3h1V2z'/%3E%3C/svg%3E") 5 10, ns-resize;
+  --cursor-nwse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h7v2H5v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v-2h2v7H8v-2h2v-1H9v-1H8v-1H7v-1H6V9H5V8H4V7H3V6H2v2H0V0z'/%3E%3Cpath fill='%23fff' d='M1 1h4v1H3v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v-2h1v4h-4v-1h2v-1h-1v-1h-1v-1h-1v-1H9v-1H8V9H7V8H6V7H5V6H4V5H3V4H2v2H1V1z'/%3E%3C/svg%3E") 8 8, nwse-resize;
+  --cursor-nesw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M10 0h7v8h-2V6h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1h2v2H0V8h2v2h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h-2V0z'/%3E%3Cpath fill='%23fff' d='M12 1h4v5h-1V4h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1h2v1H1v-4h1v2h1v-1h1v-1h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h-2V1z'/%3E%3C/svg%3E") 8 8, nesw-resize;
+  --cursor-not-allowed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M5 0h8v1h2v1h1v1h1v2h1v8h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2V0z'/%3E%3Cpath fill='%23fff' d='M5 1h8v1h2v2h1v1h1v8h-1v1h-1v2h-2v1H5v-1H3v-2H2v-1H1V5h1V4h1V2h2V1z'/%3E%3Cpath fill='%23000' d='M5 3h8v1h1v1h1v8h-1v1h-1v1H5v-1H4v-1H3V5h1V4h1V3z'/%3E%3Cpath fill='%23fff' d='M6 5h6v1h1v5L6 5zm-1 2l7 6H6v-1H5V7z'/%3E%3C/svg%3E") 9 9, not-allowed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #121316;
+  user-select: none;
+}
+
+.win98-root,
+.win98-root * {
+  font-family: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, sans-serif;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+}
+
+.win98-root {
+  cursor: var(--cursor-arrow);
+  color: var(--win98-text);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.win98-root button,
+.win98-root [role="button"],
+.win98-root a,
+.win98-root select,
+.win98-root label:has(input[type="checkbox"]),
+.win98-root label:has(input[type="radio"]) {
+  cursor: var(--cursor-pointer);
+}
+
+.win98-root button:disabled {
+  cursor: var(--cursor-not-allowed);
+}
+
+.win98-root input[type="text"],
+.win98-root input[type="password"],
+.win98-root input[type="search"],
+.win98-root textarea {
+  cursor: var(--cursor-text);
+  user-select: text;
+}
+
+.win98-root.is-busy,
+.win98-root.is-busy * {
+  cursor: var(--cursor-wait) !important;
+}
+
+.win98-pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Authentic 3D Bevel Primitives */
+.win98-outset {
+  background: var(--win98-surface);
+  box-shadow:
+    inset -1px -1px 0 var(--win98-shadow-dark),
+    inset 1px 1px 0 var(--win98-highlight),
+    inset -2px -2px 0 var(--win98-shadow),
+    inset 2px 2px 0 var(--win98-surface-light);
+}
+
+.win98-outset-thin {
+  background: var(--win98-surface);
+  box-shadow:
+    inset -1px -1px 0 var(--win98-shadow),
+    inset 1px 1px 0 var(--win98-highlight);
+}
+
+.win98-inset {
+  background: #ffffff;
+  box-shadow:
+    inset -1px -1px 0 var(--win98-highlight),
+    inset 1px 1px 0 var(--win98-shadow),
+    inset -2px -2px 0 var(--win98-surface-light),
+    inset 2px 2px 0 var(--win98-shadow-dark);
+}
+
+.win98-inset-panel {
+  background: var(--win98-surface);
+  box-shadow:
+    inset -1px -1px 0 var(--win98-highlight),
+    inset 1px 1px 0 var(--win98-shadow);
+}
+
+.win98-btn {
+  background: var(--win98-surface);
+  color: #000000;
+  border: none;
+  outline: none;
+  box-shadow:
+    inset -1px -1px 0 #0a0a0a,
+    inset 1px 1px 0 #ffffff,
+    inset -2px -2px 0 #808080,
+    inset 2px 2px 0 #dfdfdf;
+}
+
+.win98-btn:active:not(:disabled),
+.win98-btn.is-pressed {
+  box-shadow:
+    inset 1px 1px 0 #0a0a0a,
+    inset -1px -1px 0 #ffffff,
+    inset 2px 2px 0 #808080,
+    inset -2px -2px 0 #dfdfdf;
+  padding-top: 1px;
+  padding-left: 1px;
+}
+
+.win98-btn:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+.win98-btn:disabled {
+  color: #808080;
+  text-shadow: 1px 1px 0 #ffffff;
+}
+
+.win98-titlebar-active {
+  background: linear-gradient(90deg, var(--win98-title-active-start), var(--win98-title-active-end));
+  color: #ffffff;
+}
+
+.win98-titlebar-inactive {
+  background: linear-gradient(90deg, var(--win98-title-inactive-start), var(--win98-title-inactive-end));
+  color: #dfdfdf;
+}
+
+.win98-fieldset {
+  border: 1px solid #808080;
+  box-shadow: 1px 1px 0 #ffffff, inset 1px 1px 0 #ffffff;
+  padding: 8px 10px 10px;
+}
+
+.win98-fieldset legend {
+  padding: 0 4px;
+  font-size: 11px;
+  color: #000000;
+}
+
+/* Classic Windows 98 Scrollbars */
+.win98-scroll::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.win98-scroll::-webkit-scrollbar-track {
+  background-color: #dfdfdf;
+  background-image:
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(-45deg, #c0c0c0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c0c0c0 75%),
+    linear-gradient(-45deg, transparent 75%, #c0c0c0 75%);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+}
+
+.win98-scroll::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  box-shadow:
+    inset -1px -1px 0 #0a0a0a,
+    inset 1px 1px 0 #ffffff,
+    inset -2px -2px 0 #808080,
+    inset 2px 2px 0 #dfdfdf;
+}
+
+.win98-scroll::-webkit-scrollbar-corner {
+  background: #c0c0c0;
+}
+
+.win98-mono {
+  font-family: "Lucida Console", "Courier New", monospace;
+}
+
+.cursor-win98-move {
+  cursor: var(--cursor-move);
+}
+.cursor-win98-ew {
+  cursor: var(--cursor-ew);
+}
+.cursor-win98-ns {
+  cursor: var(--cursor-ns);
+}
+.cursor-win98-nwse {
+  cursor: var(--cursor-nwse);
+}
+.cursor-win98-nesw {
+  cursor: var(--cursor-nesw);
+}
+.cursor-win98-crosshair {
+  cursor: var(--cursor-crosshair);
+}
